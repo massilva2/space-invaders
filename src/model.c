@@ -1,4 +1,4 @@
-#include "game_model.h"
+#include "model.h"
 
 // Initialisation des données
 void model_init(GameState *state) {
@@ -90,3 +90,4 @@ void model_update(GameState *state, float delta_time) {
         }
     }
 }
+
