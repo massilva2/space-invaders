@@ -1,5 +1,5 @@
-#ifndef GAME_MODEL_H
-#define GAME_MODEL_H
+#ifndef MODEL_H
+#define MODEL_H
 
 #include <stdbool.h>
 #include "controller.h" // Pour GameCommand
@@ -44,7 +44,7 @@ typedef struct {
 
 // Fonctions API du Modèle
 void model_init(GameState *state);
-void model_update(GameState *state, float delta_time);
-void model_handle_command(GameState *state, enum GameCommand cmd);
+void model_update(GameState *state);
+void model_handle_command(GameState *state, GameCommand cmd);
 
 #endif
