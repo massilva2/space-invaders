@@ -1,19 +1,23 @@
 #include "controller.h"
-#include <ncurses.h>
+#include "view_ncurses.h"
+#include "view_sdl.h"
+
+#include <ncurses.h>   // pour getch(), KEY_LEFT, KEY_RIGHT
 
 GameCommand controller_get_input(bool is_sdl) {
     if (is_sdl) {
-        // TODO: Partie de Massilva avec SDL_PollEvent
-        return CMD_NONE;
+        return view_sdl_poll_input();
     } else {
-        // Partie d'Imane avec ncurses
+        // Partie ncurses (input terminal)
         int ch = getch();
         switch (ch) {
             case KEY_LEFT:  return CMD_LEFT;
             case KEY_RIGHT: return CMD_RIGHT;
             case ' ':       return CMD_SHOOT;
-            case 'q':       return CMD_QUIT;
+            case 'q':
+            case 'Q':       return CMD_QUIT;
             default:        return CMD_NONE;
         }
     }
 }
+
