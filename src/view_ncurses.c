@@ -13,27 +13,40 @@ void view_ncurses_init() {
 
 void view_ncurses_render(GameState *state) {
     erase(); // Nettoie l'écran avant de redessiner
-    // 1. Dessiner le VAISSEAU (Player)
-    // Accès via : state -> player -> pos -> y / x
-    mvaddch((int)state->player.pos.y, (int)state->player.pos.x, 'A');
-    // 2. Dessiner les ENNEMIS (Invaders)
-    // Accès via : state -> invaders[i] -> pos -> y / x
-    for (int i = 0; i < MAX_INVADERS; i++) {
-        if (state->invaders[i].active) {
-            mvaddch((int)state->invaders[i].pos.y, (int)state->invaders[i].pos.x, '@');
+
+    if (state->status == GAME_PAUSED) {
+        // Afficher "PAUSE" au centre de l'écran
+        mvprintw(WORLD_HEIGHT / 2, WORLD_WIDTH / 2 - 5, "PAUSE");
+        mvprintw(WORLD_HEIGHT / 2 + 1, WORLD_WIDTH / 2 - 14, "Appuyez sur P pour reprendre.");
+        refresh(); // Appliquer les changements à l'écran
+        getch(); // Attendre que l'utilisateur appuie sur une touche pour reprendre
+        return; // Sortir de la fonction sans redessiner le reste du jeu
+    } else {
+        // 1. Dessiner le VAISSEAU (Player)
+        mvaddch((int)state->player.pos.y, (int)state->player.pos.x, 'A');
+
+        // 2. Dessiner les ENNEMIS (Invaders)
+        for (int i = 0; i < MAX_INVADERS; i++) {
+            if (state->invaders[i].active) {
+                mvaddch((int)state->invaders[i].pos.y, (int)state->invaders[i].pos.x, '@');
+            }
         }
-    }
-    // 3. Dessiner les PROJECTILES
-    // Accès via : state -> projectiles[i] -> pos -> y / x
-    for (int i = 0; i < MAX_PROJECTILES; i++) {
-        if (state->projectiles[i].active) {
-            mvaddch((int)state->projectiles[i].pos.y, (int)state->projectiles[i].pos.x, '|');
+
+        // 3. Dessiner les PROJECTILES
+        for (int i = 0; i < MAX_PROJECTILES; i++) {
+            if (state->projectiles[i].active) {
+                mvaddch((int)state->projectiles[i].pos.y, (int)state->projectiles[i].pos.x, '|');
+            }
         }
+
+        // 4. Afficher le Score et les Vies
+        mvprintw(0, 0, "Score: %d | Vies: %d", state->player.score, state->player.lives);
     }
-    // 4. Afficher le Score et les Vies
-    mvprintw(0, 0, "Score: %d | Vies: %d", state->player.score, state->player.lives);
+
     refresh(); // Appliquer les changements à l'écran
 }
+
+
 
 void view_ncurses_cleanup() {
     endwin();

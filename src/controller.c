@@ -13,6 +13,8 @@ GameCommand controller_get_input(bool is_sdl) {
         switch (ch) {
             case KEY_LEFT:  return CMD_LEFT;
             case KEY_RIGHT: return CMD_RIGHT;
+            case 'P':       
+            case 'p':       return CMD_PAUSE;
             case ' ':       return CMD_SHOOT;
             case 'q':
             case 'Q':       return CMD_QUIT;

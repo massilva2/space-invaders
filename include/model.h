@@ -2,7 +2,7 @@
 #define MODEL_H
 
 #include <stdbool.h>
-#include "controller.h" // Pour GameCommand
+#include "controller.h" // GameCommand
 
 // Constantes logiques (indépendantes des pixels ou du terminal)
 #define WORLD_WIDTH 80
@@ -10,7 +10,9 @@
 #define MAX_INVADERS 55
 #define MAX_PROJECTILES 10
 
-// Entités du jeu
+// =====================
+// Types de base
+// =====================
 typedef struct {
     float x, y;
 } Position;
@@ -28,23 +30,42 @@ typedef struct {
 
 typedef struct {
     Position pos;
-    float speed_y;
+    float speed_y;      // peut servir si tu veux des vitesses différentes
     bool active;
     bool from_player;
 } Projectile;
 
-// État Global (Le Modèle)
+// =====================
+// État global du jeu
+// =====================
+typedef enum {
+    GAME_RUNNING,
+    GAME_PAUSED,
+    GAME_OVER,
+    GAME_VICTORY
+} GameStatus;
+
 typedef struct {
     Player player;
     Invader invaders[MAX_INVADERS];
     Projectile projectiles[MAX_PROJECTILES];
-    int invader_dir; // 1 pour droite, -1 pour gauche
-    bool is_running;
+
+    int invader_dir;     // 1 = droite, -1 = gauche
+    int level;           // niveau courant (1,2,3,...)
+    GameStatus status;   // running / paused / over / victory
 } GameState;
 
-// Fonctions API du Modèle
+// =====================
+// API du modèle (aucune dépendance aux vues)
+// =====================
 void model_init(GameState *state);
-void model_update(GameState *state);
+
+/**
+ * Met à jour la logique du jeu.
+ * dt = temps écoulé en secondes depuis la dernière frame (ex: 0.016f)
+ */
+void model_update(GameState *state, float dt);
+
 void model_handle_command(GameState *state, GameCommand cmd);
 
 #endif
